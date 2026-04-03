@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copywriter's Workbook — @doracomms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #EDE6D6;
+    --olive: #6B7A3E;
+    --olive-light: #8A9A52;
+    --olive-dark: #4A5529;
+    --charcoal: #2A2A24;
+    --warm-gray: #8A8578;
+    --blush: #C4956A;
+    --blush-light: #E8C49A;
+    --white: #FEFCF8;
+    --ink: #1A1A16;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(245, 240, 232, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(107, 122, 62, 0.15);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--olive-dark);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-cta {
+    background: var(--olive);
+    color: var(--cream);
+    border: none;
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: all 0.25s ease;
+    text-decoration: none;
+  }
+
+  .nav-cta:hover {
+    background: var(--olive-dark);
+    transform: translateY(-1px);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 48px 80px;
+    gap: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(107,122,62,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.1s forwards;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--olive);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 5.5vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.25s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--olive);
+    display: block;
+  }
+
+  .hero-subtitle-line {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--warm-gray);
+    line-height: 1.2;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.35s forwards;
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--warm-gray);
+    max-width: 440px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.45s forwards;
+  }
+
+  .hero-desc strong {
+    color: var(--charcoal);
+    font-weight: 500;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.55s forwards;
+  }
+
+  .btn-primary {
+    background: var(--olive);
+    color: var(--cream);
+    padding: 16px 40px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    letter-spacing: 0.02em;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--olive-dark);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(107,122,62,0.25); }
+
+  .hero-note {
+    font-size: 13px;
+    color: var(--warm-gray);
+    font-style: italic;
+  }
+
+  /* ── HERO VISUAL ── */
+  .hero-visual {
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1s ease 0.6s forwards;
+  }
+
+  .book-mockup {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .book-cover {
+    background: var(--olive-dark);
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      -12px 12px 0 var(--olive),
+      -24px 24px 0 var(--olive-light),
+      0 32px 80px rgba(42,42,36,0.3);
+    transform: rotate(-2deg);
+    transition: transform 0.4s ease;
+  }
+
+  .book-cover:hover { transform: rotate(0deg) scale(1.02); }
+
+  .book-cover-inner {
+    position: absolute;
+    inset: 0;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .book-cover-top {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(245,240,232,0.5);
+    text-transform: uppercase;
+  }
+
+  .book-cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+
+  .book-cover-title em {
+    font-style: italic;
+    color: var(--blush-light);
+    display: block;
+    font-size: 28px;
+    font-weight: 400;
+  }
+
+  .book-cover-line {
+    width: 60px;
+    height: 2px;
+    background: var(--olive-light);
+    margin: 24px 0;
+  }
+
+  .book-cover-tagline {
+    font-size: 13px;
+    color: rgba(245,240,232,0.7);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .book-cover-author {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 0.1em;
+  }
+
+  /* floating tags */
+  .float-tag {
+    position: absolute;
+    background: var(--cream);
+    padding: 8px 16px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--olive-dark);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    white-space: nowrap;
+  }
+
+  .float-tag-1 {
+    top: 12%;
+    right: -16px;
+    transform: rotate(3deg);
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .float-tag-2 {
+    bottom: 20%;
+    left: -20px;
+    transform: rotate(-2deg);
+    animation: float 3s ease-in-out 1.5s infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(3deg); }
+    50% { transform: translateY(-8px) rotate(3deg); }
+  }
+
+  .float-tag-2 { animation: float2 3s ease-in-out 1.5s infinite; }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-8px) rotate(-2deg); }
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 48px;
+    margin: 16px 0;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: rgba(107,122,62,0.2); }
+  .divider-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--olive);
+    text-transform: uppercase;
+  }
+
+  /* ── TRUTH SECTION ── */
+  .truth-section {
+    padding: 100px 48px;
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .truth-section::before {
+    content: '"';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 400px;
+    color: rgba(107,122,62,0.06);
+    top: -80px;
+    left: -20px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .truth-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .truth-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.4;
+    margin-bottom: 32px;
+  }
+
+  .truth-quote strong {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--blush-light);
+  }
+
+  .truth-sub {
+    font-size: 16px;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.7;
+  }
+
+  /* ── WHAT'S INSIDE ── */
+  .inside-section {
+    padding: 100px 48px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 64px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 24px; height: 1px;
+    background: var(--olive);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .section-title em { font-style: italic; color: var(--olive); }
+
+  .pricing-product {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 32px;
+    line-height: 1.4;
+  }  .inside-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .inside-card {
+    background: var(--white);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .inside-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(42,42,36,0.1);
+    z-index: 1;
+  }
+
+  .inside-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--olive);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .inside-card:hover::before { transform: scaleX(1); }
+
+  .card-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: rgba(107,122,62,0.12);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--warm-gray);
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 20px;
+    background: rgba(107,122,62,0.08);
+    color: var(--olive-dark);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── FOR WHO ── */
+  .forwho-section {
+    padding: 100px 48px;
+    background: var(--cream-dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .forwho-left {}
+
+  .forwho-list {
+    list-style: none;
+    margin-top: 40px;
+  }
+
+  .forwho-list li {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(107,122,62,0.15);
+    font-size: 16px;
+    color: var(--charcoal);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    line-height: 1.5;
+  }
+
+  .forwho-list li::before {
+    content: '→';
+    color: var(--olive);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .forwho-right {
+    background: var(--charcoal);
+    padding: 48px;
+    position: relative;
+  }
+
+  .forwho-right::before {
+    content: 'doracomms says';
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--olive-light);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 24px;
+  }
+
+  .forwho-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+
+  .forwho-quote strong {
+    font-style: normal;
+    color: var(--blush-light);
+  }
+
+  .forwho-sig {
+    margin-top: 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── SOCIAL PROOF ── */
+  .proof-section {
+    padding: 100px 48px;
+    overflow: hidden;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .stat-box {
+    background: var(--white);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--olive);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--warm-gray);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── TESTIMONIAL MARQUEE ── */
+  .testi-marquee-wrap {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  .testi-marquee {
+    display: flex;
+    gap: 32px;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+    font-size: 13px;
+    color: rgba(245,240,232,0.45);
+    font-style: italic;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .testi-marquee span { flex-shrink: 0; }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section {
+    padding: 80px 48px;
+    background: var(--ink);
+  }
+
+  /* ── CHAT BUBBLES ── */
+  .chat-feed {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .chat-window {
+    background: #1C1C1E;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .chat-topbar {
+    background: #2C2C2E;
+    padding: 10px 16px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .chat-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+
+  .chat-body {
+    padding: 16px 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .bubble {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    word-break: break-word;
+  }
+
+  .bubble-in {
+    background: #3A3A3C;
+    color: #F2F2F7;
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+  }
+
+  .bubble-out {
+    background: #34C759;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+  }
+
+  @media (max-width: 900px) {
+    .chat-feed { grid-template-columns: 1fr; }
+  }
+
+  /* ── PRICING ── */
+  .pricing-section {
+    padding: 100px 48px;
+    text-align: center;
+  }
+
+  .pricing-box {
+    max-width: 560px;
+    margin: 64px auto 0;
+    background: var(--white);
+    padding: 64px;
+    position: relative;
+    box-shadow: 0 2px 0 var(--olive), 0 4px 0 var(--olive-light);
+  }
+
+  .pricing-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 16px;
+  }
+
+  .pricing-includes {
+    text-align: left;
+    margin-bottom: 40px;
+  }
+
+  .pricing-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(107,122,62,0.1);
+    font-size: 15px;
+    color: var(--charcoal);
+  }
+
+  .pricing-item::before {
+    content: '✓';
+    color: var(--olive);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .pricing-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--olive-dark);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .pricing-currency {
+    font-size: 24px;
+    vertical-align: super;
+    margin-right: 4px;
+  }
+
+  .pricing-note {
+    font-size: 13px;
+    color: var(--warm-gray);
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  .btn-buy {
+    display: block;
+    width: 100%;
+    background: var(--olive);
+    color: var(--cream);
+    padding: 18px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    text-align: center;
+    letter-spacing: 0.03em;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-buy:hover {
+    background: var(--olive-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(107,122,62,0.3);
+  }
+
+  .pricing-guarantee {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--warm-gray);
+    font-style: italic;
+  }
+
+  /* ── FAQ ── */
+  .faq-section {
+    padding: 80px 48px;
+    background: var(--cream-dark);
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 80px;
+    margin-top: 56px;
+  }
+
+  .faq-item {
+    padding: 28px 0;
+    border-top: 1px solid rgba(107,122,62,0.2);
+  }
+
+  .faq-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: var(--warm-gray);
+    line-height: 1.7;
+  }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    padding: 120px 48px;
+    text-align: center;
+    background: var(--olive-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: 'the real work';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    font-weight: 900;
+    font-style: italic;
+    color: rgba(245,240,232,0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .final-cta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--olive-light);
+    margin-bottom: 24px;
+  }
+
+  .final-cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .final-cta-title em {
+    font-style: italic;
+    color: var(--blush-light);
+  }
+  .final-cta-sub {
+    font-size: 16px;
+    color: rgba(245,240,232,0.6);
+    max-width: 480px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+  }
+
+  .btn-final {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--olive-dark);
+    padding: 18px 56px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-final:hover {
+    background: var(--blush-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(245,240,232,0.25);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 48px; }
+    .hero-visual { order: -1; max-width: 320px; margin: 0 auto; }
+    .inside-grid { grid-template-columns: 1fr; }
+    .forwho-section { grid-template-columns: 1fr; padding: 60px 24px; gap: 48px; }
+    .stats-row { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .pricing-box { padding: 40px 28px; }
+    .inside-section, .proof-section, .pricing-section, .faq-section, .testimonials-section { padding: 60px 24px; }
+    .section-divider { padding: 0 24px; }
+    .final-cta { padding: 80px 24px; }
+    footer { padding: 32px 24px; }
+    .truth-section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">@doracomms</a>
+  <a href="https://forms.gle/d9AnqtedrivKV1WX9" target="_blank" class="nav-cta">Mua ngay</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Copywriter's Workbook</div>
+    <h1 class="hero-title">Học viết bằng cách <em>thật sự viết.</em></h1>
+    <div class="hero-subtitle-line">Không chỉ đọc lý thuyết.</div>
+    <p class="hero-desc">
+      Khi mà AI thay thế gần hết các task copywriting, thì chỉ những người nắm chắc nền tảng của copywriting mới có thể điều khiển nó và bắt nó kiếm tiền cho mình.<br><br>
+      <strong>Copywriter's Workbook</strong> là tập bài tập thực hành — để bạn biến kiến thức thành kỹ năng, 15 phút mỗi ngày.
+    </p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary"><span>Lấy workbook ngay →</span></a>
+      <span class="hero-note">Nhận link Drive ngay sau khi mua</span>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="book-mockup">
+      <div class="book-cover">
+        <div class="book-cover-inner">
+          <div class="book-cover-top">@doracomms · 2025</div>
+          <div>
+            <div class="book-cover-title">
+              Copywriter's<br>
+              <em>Workbook</em>
+            </div>
+            <div class="book-cover-line"></div>
+            <div class="book-cover-tagline">"Bạn không cần học thêm lý thuyết. Bạn cần luyện tập. Đều đều."</div>
+          </div>
+          <div class="book-cover-author">the real work</div>
+        </div>
+      </div>
+      <div class="float-tag float-tag-1">3 Practice Packs</div>
+      <div class="float-tag float-tag-2">PDF · Tải về ngay</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <div class="divider-line"></div>
+  <div class="divider-text">Sự thật về học copywriting</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- TRUTH -->
+<section class="truth-section">
+  <div class="truth-inner">
+    <div class="truth-quote">
+      Bạn không thể giỏi copywriting bằng cách <strong>đọc thêm một cuốn sách nữa.</strong> Bạn chỉ giỏi bằng cách ngồi xuống và viết.
+    </div>
+    <p class="truth-sub">Và viết. Và viết tiếp. Cho đến khi tay quen tư duy của một copywriter thật sự.</p>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="inside-section">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Nội dung</div>
+      <h2 class="section-title">Ba practice pack để <em>hành</em> thật sự</h2>
+    </div>
+  </div>
+
+  <div class="inside-grid">
+    <div class="inside-card reveal">
+      <div class="card-number">01</div>
+      <div class="card-title">Practice Pack 1 — Bài tập công thức</div>
+      <p class="card-desc">Rewrite theo PAS & AIDA. Tách feature → viết benefit. Phân tích copy thật từ các landing page thực tế. Viết 5 câu bán hàng và caption social media cho workshop self-care.</p>
+      <span class="card-tag">5 bài tập</span>
+    </div>
+    <div class="inside-card reveal">
+      <div class="card-number">02</div>
+      <div class="card-title">Practice Pack 2 — Thực hành với client thật</div>
+      <p class="card-desc">Hướng dẫn từng bước để tìm client, quan sát — không vội viết, rewrite bài cũ của họ, và chuyển thực hành thành mini proposal để xin testimonial đầu tiên.</p>
+      <span class="card-tag">Framework thực chiến</span>
+    </div>
+    <div class="inside-card reveal">
+      <div class="card-number">03</div>
+      <div class="card-title">Practice Pack 3 — Launch newsletter trong 7 ngày</div>
+      <p class="card-desc">Lộ trình 7 ngày từ chọn chủ đề → viết welcome email → thiết lập form đăng ký → pre-launch → gửi thật. Kết quả: portfolio thật, data thật để pitch job.</p>
+      <span class="card-tag">7-day roadmap</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="forwho-section">
+  <div class="forwho-left reveal">
+    <div class="section-label">Workbook này dành cho ai?</div>
+    <h2 class="section-title">Bạn đang ở <em>đúng chỗ</em> nếu…</h2>
+    <ul class="forwho-list">
+      <li>Bạn đã học lý thuyết copywriting nhưng không biết bắt đầu viết từ đâu</li>
+      <li>Bạn muốn portfolio nhưng không có client để luyện</li>
+      <li>Bạn biết PAS, AIDA trên giấy — nhưng áp dụng vào bài thật thì cứ sai</li>
+      <li>Bạn cần ai đó giao bài tập cụ thể để ép bản thân ngồi xuống làm</li>
+      <li>Bạn đang học nghề viết và muốn có proof of work thật, không phải mẫu bịa</li>
+    </ul>
+  </div>
+  <div class="forwho-right reveal">
+    <div class="forwho-quote">
+      bây giờ không ai tự ngồi viết copy nữa — đúng.<br><br>
+      AI thay thế gần hết copywriter rồi — đúng.<br><br>
+      <strong>nhưng copywriter nào hiểu đúng nền tảng copywriting, để điều khiển được AI, bắt nó viết copy thay cho mình (thay vì nó trả về copy nào cũng thấy "đúng đúng" nhưng đăng lên chẳng chuyển đổi chút nào) thì copywriter đó còn kiếm được tiền.</strong>
+    </div>
+    <div class="forwho-sig">— Dora Nguyen · @doracomms</div>
+  </div>
+</section>
+
+
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div style="max-width:960px; margin:0 auto;">
+    <div class="section-label" style="color:var(--olive-light); justify-content:center; margin-bottom:0;">Người đọc nói gì</div>
+    <h2 class="section-title" style="color:var(--cream); text-align:center; margin-top:12px;">Các bạn ấy nói gì<br><em>khi "bị hành"</em></h2>
+
+    <div class="chat-feed">
+
+      <!-- conversation 1 -->
+      <div class="chat-window reveal">
+        <div class="chat-topbar"><span class="chat-dot"></span><span class="chat-dot"></span><span class="chat-dot"></span></div>
+        <div class="chat-body">
+          <div class="bubble bubble-in">Nay mới rảnh để xem Mail bạn gửi</div>
+          <div class="bubble bubble-in">Bất ngờ quá</div>
+          <div class="bubble bubble-in">Mình nghĩ quà chỉ 1 kiểu, ngờ nhiều hơn thế</div>
+          <div class="bubble bubble-in">Mình mở file sách ra xem mình thík lắm</div>
+          <div class="bubble bubble-in">Rất chi tiết luôn</div>
+          <div class="bubble bubble-in">Mình mua được lúc giá sale 99k</div>
+          <div class="bubble bubble-in">Hời quá luôn</div>
+          <div class="bubble bubble-in">Cám ơn D đã ra sách nhà 🙏</div>
+        </div>
+      </div>
+
+      <!-- conversation 2 -->
+      <div class="chat-window reveal">
+        <div class="chat-topbar"><span class="chat-dot"></span><span class="chat-dot"></span><span class="chat-dot"></span></div>
+        <div class="chat-body">
+          <div class="bubble bubble-in">Em nhận được file workbook của c rồi ạ. Em xem cả mấy file bài tập với check vocab mà rưng rưng nước mắt.</div>
+          <div class="bubble bubble-in">C tâm huyết thật ấy huhu 🥹</div>
+          <div class="bubble bubble-in">Nhìn cái file chỉn chu quá nên e bị shock. Hơi kì nma tại e chưa baoh làm được cái gì chỉn chu đến vậy ấy nên e bị trầm trồ</div>
+          <div class="bubble bubble-in">Baoh em mới được như thế nhỉ 🫠🫠🫠</div>
+        </div>
+      </div>
+
+      <!-- conversation 3 -->
+      <div class="chat-window reveal">
+        <div class="chat-topbar"><span class="chat-dot"></span><span class="chat-dot"></span><span class="chat-dot"></span></div>
+        <div class="chat-body">
+          <div class="bubble bubble-in">dạ em chào chị, lúc trước em có mua file 30 days nhưng lúc đó em mới đi làm nên là bận tối mắt tối mũi nên chưa có làm được nhưng em có xem qua file đó rồi. Đỉnh của đỉnh luôn ý ạ</div>
+          <div class="bubble bubble-in">xong dạo này thấy chị lại mở một file Workbook mới thế là em mua liền luôn. Trùi ui nó còn đỉnh hơn cái file 30 days nữa, vì em không nghĩ nó chi tiết và nhiều kiến thức như vậy. Mà giá cả thì cực mềm mới những bạn SV như em nữa.</div>
+          <div class="bubble bubble-in">Cảm giác làm xong file của chị là kiểu có thêm rất nhiều tự tin để đi apply vậy đó hehe</div>
+          <div class="bubble bubble-in">Chỉ biết cảm ơn chị nhiều nhiều vì đã giúp em hiểu hơn về nghề copywriter cũng như cho em nhiều động lực chăm chỉ hơn ạ.</div>
+        </div>
+      </div>
+
+      <!-- conversation 4 -->
+      <div class="chat-window reveal">
+        <div class="chat-topbar"><span class="chat-dot"></span><span class="chat-dot"></span><span class="chat-dot"></span></div>
+        <div class="chat-body">
+          <div class="bubble bubble-in">Em có mua gói LinkedIn và đã thực hành được 5 post (em còn lười nên chưa vào kỉ luật được)</div>
+          <div class="bubble bubble-in">Anyway, em có feedback cho gói LinkedIn là nó siêu xịn, và giúp em có thêm nhiều trải nghiệm mới</div>
+          <div class="bubble bubble-in">Từ post đầu tiên là em đăng bài tiếng Anh lên LinkedIn rồi dịch sang tiếng Việt đăng lên IG</div>
+          <div class="bubble bubble-in">Performance 2 nền tảng đều đi lên rất là khả quan, nhất là IG. Reel mới nhất em được 45k views và đem về cho em hơn 100 followers 🎉🎉</div>
+          <div class="bubble bubble-in">Cảm ơn chị đã chia sẻ những điều chị biết</div>
+        </div>
+      </div>
+
+      <!-- conversation 5 -->
+      <div class="chat-window reveal">
+        <div class="chat-topbar"><span class="chat-dot"></span><span class="chat-dot"></span><span class="chat-dot"></span></div>
+        <div class="chat-body">
+          <div class="bubble bubble-in">Chị ơi em đã đăng kí file và nhận được hôm nay</div>
+          <div class="bubble bubble-in">Em mở file ra mà không tin với ba cốc trà sữa mà nhận được file chi tiết, chỉn chu như vậy luôn ạ 🥹</div>
+          <div class="bubble bubble-in">Em mê viết mà trước giờ chưa nghĩ sẽ viết như một công việc đâu, cộng thêm sau vài năm đi làm customer service em cũng đang kiếm tìm một công việc nào có thể sáng tạo hơn, cộng thêm có thể làm remote ở bất kì đâu</div>
+          <div class="bubble bubble-in">Em cám ơn chị nha, rất nhiều luôn vì các chia sẻ trên insta cũng như cho tụi em tiếp cận kiến thức copy writing với mức giá approachable như vậy</div>
+        </div>
+      </div>
+
+      <!-- conversation 6 -->
+      <div class="chat-window reveal">
+        <div class="chat-topbar"><span class="chat-dot"></span><span class="chat-dot"></span><span class="chat-dot"></span></div>
+        <div class="chat-body">
+          <div class="bubble bubble-in">Lời đầu tiên e muốn nói là gói này quá RẺ</div>
+          <div class="bubble bubble-in">Ngày e thấy chị giới thiệu về gói này thì e mua ngay mà không chần chừ (kẻo hết)</div>
+          <div class="bubble bubble-in">Khi nhận được thì nó ngoài mong đợi của e</div>
+          <div class="bubble bubble-in">E thấy biết ơn những bài tập của chị vì em có thể làm và dùng nó làm portfolio (vấn đề mà e trăn trở)</div>
+          <div class="bubble bubble-in">Cảm ơn chị nhiều ạ!!!</div>
+          <div class="bubble bubble-in">P.s. May mà e mua sớm, muộn xíu là hông tham gia Q&A được rồi 😅</div>
+        </div>
+      </div>
+
+      <!-- conversation 7 - Binh Nguyen email -->
+      <div class="chat-window reveal">
+        <div class="chat-topbar"><span class="chat-dot"></span><span class="chat-dot"></span><span class="chat-dot"></span></div>
+        <div class="chat-body">
+          <div class="bubble bubble-in" style="background:#1E3A5F; color:#A8C8F0; font-size:11px; border-radius:8px; margin-bottom:4px; padding:6px 10px; max-width:fit-content;">✉ email</div>
+          <div class="bubble bubble-in">Hey Dora,</div>
+          <div class="bubble bubble-in">Btw, a rất thích thú với slides em làm, đơn giản mạch lạc rất dễ theo dõi cho người mới 👍</div>
+          <div class="bubble bubble-in">Kiến thức thì miễn phí và ở khắp nơi</div>
+          <div class="bubble bubble-in">nhưng tổ chức kiến thức như em làm mới thực sự tạo ra nhiều giá trị 👍👍👍</div>
+        </div>
+      </div>
+
+      <!-- conversation 8 - "vài ly trà sữa" email -->
+      <div class="chat-window reveal">
+        <div class="chat-topbar"><span class="chat-dot"></span><span class="chat-dot"></span><span class="chat-dot"></span></div>
+        <div class="chat-body">
+          <div class="bubble bubble-in" style="background:#1E3A5F; color:#A8C8F0; font-size:11px; border-radius:8px; margin-bottom:4px; padding:6px 10px; max-width:fit-content;">✉ email</div>
+          <div class="bubble bubble-in">Em hơi bị sốc vì không nghĩ chỉ với giá tiền bằng vài ly trà sữa mà lại nhận được nhiều nội dung và thông tin bổ ích như thế.</div>
+          <div class="bubble bubble-in">Điều khiến em cảm thấy rất thích chính là các bài tập kèm theo để ứng dụng những gì đã học được. Em là kiểu người thiên về thực hành nên phải nói là khi thấy các file bài tập này em như vớ được vàng vậy đó hehe.</div>
+          <div class="bubble bubble-in">Các file hoàn toàn được viết bằng tiếng Anh là điều em đang tìm kiếm luôn ạ. Vừa học thêm về copywriting vừa luyện tập thêm khả năng viết bằng tiếng Anh — sự kết hợp hoàn hảo cho mong muốn của em.</div>
+        </div>
+      </div>
+
+      <!-- conversation 7 — intern success -->
+      <div class="chat-window reveal">
+        <div class="chat-topbar"><span class="chat-dot"></span><span class="chat-dot"></span><span class="chat-dot"></span></div>
+        <div class="chat-body">
+          <div class="bubble bubble-in">Chị ơi, em muốn chia sẻ niềm vui được nhận vào làm Copywriter Intern ở một Agency em rất thích ạ 🎉</div>
+          <div class="bubble bubble-in">Mọi sự cố gắng không thể thiếu kể từ khi em biết đến và học file Workbook của chị (và còn được chị trao đổi sửa bài trực tiếp nữa).</div>
+          <div class="bubble bubble-in">Tuy quá trình ứng tuyển em chưa áp dụng thành thạo các kiến thức copywriting nhưng sự tự tin sau khi học và thực hành qua file của chị đã phần nào giúp em ứng tuyển thành công.</div>
+          <div class="bubble bubble-in">Em cám ơn chị rất nhiều. Chúc chị mãi mãi tỏa sáng với những giá trị ý nghĩa chị trao đi ạ 🌟</div>
+        </div>
+      </div>
+
+      <!-- conversation 8 — not a newbie -->
+      <div class="chat-window reveal">
+        <div class="chat-topbar"><span class="chat-dot"></span><span class="chat-dot"></span><span class="chat-dot"></span></div>
+        <div class="chat-body">
+          <div class="bubble bubble-in">Dear chị Dora,</div>
+          <div class="bubble bubble-in">Em đã và đang tiếp tục nghiền ngẫm các nội dung trong Copywriter's Workbook của chị. Mặc dù không phải là newbie và cũng rất đắn đo khi mua sản phẩm này nhưng thực sự nó không làm em thất vọng chút nào!</div>
+          <div class="bubble bubble-in">Các nội dung của chị cho em rất nhiều cảm hứng khi sáng tạo nội dung và tiếp thêm động lực để viết mỗi ngày.</div>
+          <div class="bubble bubble-in">Điểm thú vị khi sở hữu Workbook này là cứ lâu lâu lại thấy có quà ^^ Đúng kiểu trẻ con được quà ý ạ =))</div>
+          <div class="bubble bubble-in">Một sản phẩm quá đáng giá — cả giá trị và giá tiền ạ!</div>
+        </div>
+      </div>
+
+
+    </div>
+
+    <!-- Marquee -->
+    <div class="testi-marquee-wrap" style="margin-top:48px; overflow:hidden; border-top:1px solid rgba(245,240,232,0.08); padding-top:32px;">
+      <div class="testi-marquee">
+        <span>"Nhiều bài tập quá đã c dora ơi. Kiểu k cần xem cuốn nào nữa luôn."</span>
+        <span>✦</span>
+        <span>"Nó còn đỉnh hơn cái file 30 days nữa, vì em không nghĩ nó chi tiết và nhiều kiến thức như vậy."</span>
+        <span>✦</span>
+        <span>"Em nhặt nhạnh được kha khá từ để làm copywriting cũng được luôn ấy."</span>
+        <span>✦</span>
+        <span>"Lời đầu tiên e muốn nói là gói này quá RẺ."</span>
+        <span>✦</span>
+        <span>"Em nghĩ chị cần em làm bài theo file này, bỏ vào Port thì sẽ không bao giờ thất nghiệp đouu."</span>
+        <span>✦</span>
+        <span>"File được trình bày rất chỉn chu và có tổ chức, giúp em dễ bắt đầu làm quen với copywriting."</span>
+        <span>✦</span>
+        <span>"Cảm giác làm xong file của chị là kiểu có thêm rất nhiều tự tin để đi apply vậy đó."</span>
+        <span>✦</span>
+        <span>"Không biết phải nói sao hơn nữa vì quá là chi tiết và thực sự mang lại cho em nhiều thông tin kiến thức rất hữu ích."</span>
+        <span>✦</span>
+        <!-- duplicate -->
+        <span>"Nhiều bài tập quá đã c dora ơi. Kiểu k cần xem cuốn nào nữa luôn."</span>
+        <span>✦</span>
+        <span>"Nó còn đỉnh hơn cái file 30 days nữa, vì em không nghĩ nó chi tiết và nhiều kiến thức như vậy."</span>
+        <span>✦</span>
+        <span>"Em nhặt nhạnh được kha khá từ để làm copywriting cũng được luôn ấy."</span>
+        <span>✦</span>
+        <span>"Lời đầu tiên e muốn nói là gói này quá RẺ."</span>
+        <span>✦</span>
+        <span>"Em nghĩ chị cần em làm bài theo file này, bỏ vào Port thì sẽ không bao giờ thất nghiệp đouu."</span>
+        <span>✦</span>
+        <span>"File được trình bày rất chỉn chu và có tổ chức, giúp em dễ bắt đầu làm quen với copywriting."</span>
+        <span>✦</span>
+        <span>"Cảm giác làm xong file của chị là kiểu có thêm rất nhiều tự tin để đi apply vậy đó."</span>
+        <span>✦</span>
+        <span>"Không biết phải nói sao hơn nữa vì quá là chi tiết và thực sự mang lại cho em nhiều thông tin kiến thức rất hữu ích."</span>
+        <span>✦</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-label" style="justify-content:center; margin-bottom:0;">Đầu tư</div>
+  <h2 class="section-title" style="margin-top:12px;">Chắc rễ và bắt AI <em>trổ hoa cho tụi mình nào.</em></h2>
+
+  <div class="pricing-box reveal">
+    <div class="pricing-eyebrow">Copywriter's Workbook</div>
+    <div class="pricing-product">Bước nhỏ đầu tiên bạn cần đi để nắm chắc nền tảng copywriting.</div>
+
+    <div class="pricing-includes">
+      <div class="pricing-item">1 file hiểu tổng quan về copywriting</div>
+      <div class="pricing-item">1 file Practice Pack — bài tập thực hành</div>
+      <div class="pricing-item">1 file Q&A và thêm bài tập</div>
+      <div class="pricing-item">Nhận link Google Drive ngay sau khi thanh toán</div>
+    </div>
+
+    <div class="pricing-price"><span class="pricing-currency">₫</span>199K</div>
+    <div class="pricing-note">Bằng vài cốc trà sữa. Nhưng dùng được mãi.</div>
+
+    <a href="https://forms.gle/d9AnqtedrivKV1WX9" target="_blank" class="btn-buy">Mua Copywriter's Workbook →</a>
+  </div>
+</section>
+
+
+
+<!-- DORA STORY -->
+<section style="padding: 80px 48px; background: var(--cream-dark);">
+  <div style="max-width: 720px; margin: 0 auto;">
+    <div class="section-label">về người tạo ra workbook này</div>
+    <div style="margin-top: 32px; font-size: 17px; line-height: 1.85; color: var(--charcoal);">
+      <p>Copywriter's Workbook được tạo ra bởi 1 copywriter cũng đã tự học (như việc bạn sắp làm) và giờ làm copywriting cho công ty Singapore từ 2021.</p>
+      <br>
+      <p>Sau khi bị mất tài khoản Instagram <strong>doracomms 75.1k follower</strong>, Dora đang dùng chính kỹ năng copywriting của mình để tiếp tục bán Copywriter's Workbook bằng 1 IG mới mở.</p>
+      <br>
+      <p style="color: var(--olive-dark); font-weight: 500;">Vì bạn biết đấy, khi đã chắc copywriting — bạn vốn dĩ không cần nhiều followers, càng không cần viral để bán hàng. Cho dù là cho bạn hay cho khách hàng.</p>
+      <br>
+      <a href="https://www.instagram.com/bydoracomms/" target="_blank" style="display:inline-flex; align-items:center; gap:8px; font-family:'DM Mono',monospace; font-size:13px; color:var(--olive); letter-spacing:0.05em; text-decoration:none; border-bottom: 1px solid var(--olive); padding-bottom:2px;">
+        @bydoracomms trên Instagram →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="final-cta-label">Sẵn sàng chưa?</div>
+  <h2 class="final-cta-title">Thôi đừng lười <em>nữa.</em></h2>
+  <p class="final-cta-sub">Một người chỉ toàn viết truyện tình yêu tuổi teen như mình mà còn kiếm được tiền từ copywriting — bạn biết đấy, bạn dư sức làm được.</p>
+  <a href="https://forms.gle/d9AnqtedrivKV1WX9" target="_blank" class="btn-final">Lấy Copywriter's Workbook →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">@doracomms · Copywriter's Workbook</div>
+  <div class="footer-copy">© 2025 doracomms · All rights reserved</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger siblings in same parent
+  document.querySelectorAll('.inside-grid, .stats-row, .testi-grid, .faq-grid').forEach(grid => {
+    const children = grid.querySelectorAll('.reveal');
+    children.forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.1}s`;
+    });
+  });
+</script>
+</body>
+</html>
